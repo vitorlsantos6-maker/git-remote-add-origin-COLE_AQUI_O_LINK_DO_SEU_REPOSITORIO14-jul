@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas - SENAI</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Gerenciador de Tarefas</h1>
+        <p>SENAI - Centro de Educação e Tecnologia Albano Franco</p>
+    </header>
+
+    <div class="painel-contadores">
+        <div class="card-contador contador-baixa">
+            <h4>Baixa</h4>
+            <span id="qtd-baixa">0</span>
+        </div>
+        <div class="card-contador contador-media">
+            <h4>Média</h4>
+            <span id="qtd-media">0</span>
+        </div>
+        <div class="card-contador contador-alta">
+            <h4>Alta</h4>
+            <span id="qtd-alta">0</span>
+        </div>
+    </div>
+
+    <section class="form-container">
+        <h2>Nova Tarefa</h2>
+        <form id="form-tarefa">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="titulo">Tarefa (Título):</label>
+                    <input type="text" id="titulo" required placeholder="Ex: Ajustar layout">
+                </div>
+                <div class="form-group">
+                    <label for="responsavel">Responsável:</label>
+                    <input type="text" id="responsavel" required placeholder="Nome do responsável">
+                </div>
+                <div class="form-group">
+                    <label for="prioridade">Prioridade:</label>
+                    <select id="prioridade" required>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Média">Média</option>
+                        <option value="Alta">Alta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="data">Data Limite:</label>
+                    <input type="date" id="data" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="descricao">Descrição da Tarefa:</label>
+                    <textarea id="descricao" required placeholder="Descreva os detalhes da atividade..."></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-enviar">Adicionar Tarefa</button>
+        </form>
+    </section>
+
+    <main class="quadro">
+        <section class="coluna" id="col-aberto">
+            <h2 class="coluna-titulo">Aberto</h2>
+            <div class="lista-cards" id="lista-aberto"></div>
+        </section>
+
+        <section class="coluna" id="col-andamento">
+            <h2 class="coluna-titulo">Em Andamento</h2>
+            <div class="lista-cards" id="lista-andamento"></div>
+        </section>
+
+        <section class="coluna" id="col-finalizado">
+            <h2 class="coluna-titulo">Finalizada</h2>
+            <div class="lista-cards" id="lista-finalizado"></div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

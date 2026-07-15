@@ -1,0 +1,243 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f7f6f5; /* Cinza claro do enunciado */
+    color: #333;
+    padding: 20px;
+}
+
+header {
+    background-color: #052945; /* Azul do enunciado */
+    color: #ffffff; /* Branco do enunciado */
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* --- DASHBOARD DE CONTADORES --- */
+.painel-contadores {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card-contador {
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.contador-baixa { background-color: #4caf50; }    /* Verde */
+.contador-media { background-color: #ffc107; color: #333; } /* Amarelo */
+.contador-alta { background-color: #f44336; }     /* Vermelho */
+
+.card-contador h4 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.card-contador span {
+    font-size: 1.8rem;
+}
+
+/* --- FORMULÁRIO DE CADASTRO --- */
+.form-container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.form-container h2 {
+    color: #052945;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #052945;
+    padding-bottom: 5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: span 1;
+}
+
+@media (min-width: 768px) {
+    .form-group.full-width {
+        grid-column: span 2;
+    }
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #052945;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #052945;
+}
+
+textarea {
+    resize: vertical;
+    height: 80px;
+}
+
+.btn-enviar {
+    background-color: #052945;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.btn-enviar:hover {
+    background-color: #0b3d66;
+}
+
+/* --- QUADRO KANBAN (COLUNAS) --- */
+.quadro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.coluna {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    min-height: 400px;
+}
+
+.coluna-titulo {
+    font-size: 1.1rem;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#col-aberto .coluna-titulo { background-color: #052945; }
+#col-andamento .coluna-titulo { background-color: #ffc107; color: #333; }
+#col-finalizado .coluna-titulo { background-color: #4caf50; }
+
+.lista-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- ESTILIZAÇÃO DOS CARDS --- */
+.card {
+    background-color: #ffffff;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 8px solid; /* Dinâmico via JS */
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card h3 {
+    font-size: 1.15rem;
+    color: #052945;
+    margin-bottom: 8px;
+}
+
+.card h2 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #444;
+    margin: 10px 0;
+    line-height: 1.4;
+    background-color: #f9f9f9;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+/* Links de ação dos cards */
+.card-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.card-links a {
+    font-size: 0.8rem;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.lnk-andamento { color: #ffc107; }
+.lnk-finalizar { color: #4caf50; }
+.lnk-reabrir { color: #052945; }
+.lnk-excluir { color: #f44336; margin-left: auto; }
+
+.lnk-andamento:hover { color: #b38600; }
+.lnk-finalizar:hover { color: #388e3c; }
+.lnk-reabrir:hover { color: #021626; }
+.lnk-excluir:hover { color: #d32f2f; }
